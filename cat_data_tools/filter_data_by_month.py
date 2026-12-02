@@ -14,9 +14,9 @@ def summarize_effort_captures_and_add_trappers(monthly_trappers, effort_data):
 
 
 def add_date_column(monthly_data):
-    monthly_data.reset_index(inplace=True)
-    monthly_data["Fecha"] = monthly_data.month_and_year + "-01"
-    return monthly_data
+    monthly_data_reseted_index = monthly_data.reset_index()
+    monthly_data_reseted_index["Fecha"] = monthly_data_reseted_index.month_and_year + "-01"
+    return monthly_data_reseted_index
 
 
 def sum_monthly_effort_and_captures(effort_data: pd.DataFrame):
