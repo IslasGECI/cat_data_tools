@@ -5,6 +5,12 @@ def transform_effort_captures_to_dict(df, effort="esfuerzo", captures="capturas"
 
 
 def transform_effort_and_captures_from_cameras_and_traps_to_dict(df_traps, df_cameras):
+    combined = inner_join_of_traps_and_cameras_dataframes(df_traps, df_cameras)
+    combined_dict = convert_dataframe_to_stan_dictonary(combined)
+    return combined_dict
+
+
+def inner_join_of_traps_and_cameras_dataframes(df_traps, df_cameras):
     df_traps_to_combine = setup_effort_captures_df_for_combination(
         df_traps, "traps_effort", "captures"
     )
@@ -13,8 +19,7 @@ def transform_effort_and_captures_from_cameras_and_traps_to_dict(df_traps, df_ca
     )
 
     combined = df_traps_to_combine.join(df_cameras_to_combine, how="inner")
-    combined_dict = convert_dataframe_to_stan_dictonary(combined)
-    return combined_dict
+    return combined
 
 
 def convert_dataframe_to_stan_dictonary(df):
