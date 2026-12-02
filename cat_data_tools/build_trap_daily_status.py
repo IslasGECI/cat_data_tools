@@ -48,10 +48,10 @@ def activate_traps_for_n_days(df_without_captures, days_active, unique_trap_iden
 
 
 def concatenate_captures_and_actives(df_captures, active_traps_df, unique_trap_identificators):
-    concatenated_catpures = pd.concat([active_traps_df, df_captures]).drop_duplicates(
+    concatenated_captures = pd.concat([active_traps_df, df_captures]).drop_duplicates(
         subset=unique_trap_identificators, keep="last"
     )
-    concatenated_captures_sorted = concatenated_catpures.sort_values(by=["ID", "Date"]).reset_index(
+    concatenated_captures_sorted = concatenated_captures.sort_values(by=["ID", "Date"]).reset_index(
         drop=True
     )
     return concatenated_captures_sorted
