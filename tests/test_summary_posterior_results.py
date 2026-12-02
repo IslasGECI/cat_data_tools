@@ -39,6 +39,11 @@ def test_compute_posterior_summary_for_cameras_and_traps():
     ]
 
     assert set(obtained["time_series"].keys()) == set(expected_time_series_keys)
+    expected_time_series_length = 35
+    assert all(
+        len(obtained["time_series"][key]) == expected_time_series_length
+        for key in expected_time_series_keys
+    )
     assert isinstance(obtained["critical_effort"], int)
     assert isinstance(obtained["traps_q"], float)
     assert isinstance(obtained["cameras_q"], float)
