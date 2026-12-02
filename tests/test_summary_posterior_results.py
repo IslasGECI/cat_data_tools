@@ -48,6 +48,17 @@ def test_compute_posterior_summary_for_cameras_and_traps():
     assert isinstance(obtained["traps_q"], float)
     assert isinstance(obtained["cameras_q"], float)
 
+    obtained = compute_posterior_summary_for_cameras_and_traps(
+        posterior_samples_traps_and_cameras,
+        traps_effort_and_captures_df,
+        cameras_effort_and_captures_df.iloc[:-2],
+    )
+    expected_time_series_length = 34
+    assert all(
+        len(obtained["time_series"][key]) == expected_time_series_length
+        for key in ["Date", "Captures", "Detections"]
+    )
+
 
 def test_compute_posterior_summary_for_traps():
     obtained = compute_posterior_summary_for_traps(
