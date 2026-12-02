@@ -196,7 +196,7 @@ Parameters:
 
 Returns: a dictionary with `critical_effort`, `N0`, `r`, `traps_q`, `cameras_q` and `time_series`.
 
-Notes: `critical_effort` is the 90th percentile of `r / traps_q` rounded to an integer; `N0` is the median rounded to an integer; `r`, `traps_q` and `cameras_q` are medians; `time_series` contains `population_size`, `population_size_percentile_95`, `Date`, `Births`, `Captures` and `Detections`.
+Notes: `critical_effort` is the 90th percentile of `r / traps_q` rounded to an integer; `N0` is the median rounded to an integer; `r`, `traps_q` and `cameras_q` are medians; `time_series` contains `population_size`, `population_size_percentile_95`, `Date`, `Births`, `Captures` and `Detections`. Rows are matched on `Fecha`, so `time_series` keeps only the dates present in both tables and every series has the same length.
 
 ### compute_posterior_summary_for_traps(posterior_samples, traps_effort_and_captures_df)
 Python API, imported from the package root (`from cat_data_tools import compute_posterior_summary_for_traps`): summarise the posterior samples of the traps-only model.
