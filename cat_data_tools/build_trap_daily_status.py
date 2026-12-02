@@ -38,8 +38,12 @@ def activate_traps_for_n_days(df_without_captures, days_active, unique_trap_iden
     )
     df_exploded = df_without_captures.explode("Date")
 
-    df_exploded.drop_duplicates(subset=unique_trap_identificators, keep="last", inplace=True)
-    df_actives = df_exploded[df_exploded["Trap_status"] == "A"].copy()
+    df_exploded_without_duplicates = df_exploded.drop_duplicates(
+        subset=unique_trap_identificators, keep="last"
+    )
+    df_actives = df_exploded_without_duplicates[
+        df_exploded_without_duplicates["Trap_status"] == "A"
+    ].copy()
     return df_actives
 
 
