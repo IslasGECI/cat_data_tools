@@ -1,11 +1,18 @@
+from cat_data_tools.transform_effort_captures import inner_join_of_traps_and_cameras_dataframes
+
+
 def compute_posterior_summary_for_cameras_and_traps(
     posterior_samples, traps_effort_and_captures_df, cameras_effort_and_captures_df
 ):
-    combined = traps_effort_and_captures_df.join(
-        cameras_effort_and_captures_df, how="inner", suffixes=("", "_cameras")
+    combined = (
+        inner_join_of_traps_and_cameras_dataframes(
+            traps_effort_and_captures_df, cameras_effort_and_captures_df
+        )
+        .reset_index("Fecha")
+        .rename(columns={"captures": "Capturas"})
     )
     time_series_dictionary = compute_population_size_time_series(posterior_samples, combined)
-    time_series_dictionary["Detections"] = combined.Capturas_cameras.to_list()
+    time_series_dictionary["Detections"] = combined.detections.to_list()
     summary = {
         "critical_effort": compute_traps_critical_effort(posterior_samples),
         "N0": compute_n0(posterior_samples),
