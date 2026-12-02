@@ -98,8 +98,7 @@ def test_write_daily_effort_and_captures_summary_by_zone():
 
     trap_daily_status_path = "tests/data/daily_status_two_traps.csv"
 
-    spanish_date_df = pd.read_csv(trap_daily_status_path)
-    spanish_date_df.rename(columns={"Date": "Fecha"}, inplace=True)
+    spanish_date_df = pd.read_csv(trap_daily_status_path).rename(columns={"Date": "Fecha"})
     spanish_trap_daily_status_path = "tests/data/daily_status_two_traps_spanish_dates.csv"
     spanish_date_df.to_csv(spanish_trap_daily_status_path, index=False)
 
@@ -151,8 +150,9 @@ def test_write_trap_daily_status():
     obtained = pd.read_csv(output_path)
     assert list(obtained.columns) == expected_headers
     os.remove(output_path)
-    spanish_date_df = pd.read_csv(traps_check_log_path)
-    spanish_date_df.rename(columns={"Date": "Fecha"}, inplace=True)
+    spanish_date_df = pd.read_csv(traps_check_log_path).rename(
+        columns={"Date": "Fecha"},
+    )
     spanish_traps_check_log_path = "tests/data/check_traps_log_spanish_dates.csv"
     spanish_date_df.to_csv(spanish_traps_check_log_path, index=False)
 
