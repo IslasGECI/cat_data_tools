@@ -17,6 +17,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Removed
 
+## [1.6.1] - 2026-12-02
+
+### Fixed
+- `compute_posterior_summary_for_cameras_and_traps()` now joins traps and cameras on `Fecha`, so `time_series` keeps only the dates present in both tables and `Date`, `Captures` and `Detections` always have the same length.
+
 ## [1.6.0] - 2026-11-23
 
 ### Added

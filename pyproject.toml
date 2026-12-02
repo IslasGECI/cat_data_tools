@@ -1,6 +1,6 @@
 [project]
 name = "cat-data-tools"
-version = "1.6.0"
+version = "1.6.1"
 description = "..."
 readme = "README.md"
 requires-python = ">=3.9"
@@ -8,7 +8,7 @@ authors = [
     { name = "Ciencia de Datos • GECI", email = "ciencia.datos@islas.org.mx" }
 ]
 classifiers = [
-    "License :: OSI Approved :: GNU General Public License v3 or later (GPLv3+)",
+    "License :: OSI Approved :: GNU Affero General Public License v3 or later (AGPLv3+)",
 ]
 dependencies = [
     "numpy",
