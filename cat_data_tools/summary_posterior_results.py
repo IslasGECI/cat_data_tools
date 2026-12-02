@@ -1,13 +1,11 @@
 def compute_posterior_summary_for_cameras_and_traps(
     posterior_samples, traps_effort_and_captures_df, cameras_effort_and_captures_df
 ):
-    time_series_dictionary = compute_population_size_time_series(
-        posterior_samples, traps_effort_and_captures_df
+    combined = traps_effort_and_captures_df.join(
+        cameras_effort_and_captures_df, how="inner", suffixes=("", "_cameras")
     )
-    sliced_cameras_df = cameras_effort_and_captures_df.set_index("Fecha").loc[
-        traps_effort_and_captures_df.Fecha
-    ]
-    time_series_dictionary["Detections"] = sliced_cameras_df.Capturas.to_list()
+    time_series_dictionary = compute_population_size_time_series(posterior_samples, combined)
+    time_series_dictionary["Detections"] = combined.Capturas_cameras.to_list()
     summary = {
         "critical_effort": compute_traps_critical_effort(posterior_samples),
         "N0": compute_n0(posterior_samples),
