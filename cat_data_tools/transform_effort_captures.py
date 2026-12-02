@@ -31,8 +31,8 @@ def convert_dataframe_to_stan_dictonary(df):
 def setup_effort_captures_df_for_combination(df, effort_name, captures_name):
     df_copy = df.copy()
     df_copy["Esfuerzo"] = df_copy.Esfuerzo.replace(0, 1)
-    df_copy.set_index("Fecha", inplace=True)
-    df_copy = df_copy[["Esfuerzo", "Capturas"]].rename(
+    df_copy_setted_index = df_copy.set_index("Fecha")
+    df_copy_setted_index = df_copy_setted_index[["Esfuerzo", "Capturas"]].rename(
         columns={"Esfuerzo": effort_name, "Capturas": captures_name}
     )
-    return df_copy
+    return df_copy_setted_index
