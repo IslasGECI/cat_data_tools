@@ -13,16 +13,16 @@ def filter_data_between_years(monthly_data, initial_year, final_year=2260):
 
 
 def filter_data_after_year(monthly_data, year):
-    monthly_data_copy = str_2_datetime(monthly_data)
+    monthly_data_copy = str_iso8601_2_datetime(monthly_data)
     return monthly_data_copy[monthly_data_copy.Fecha.dt.year >= year]
 
 
 def filter_data_before_year(monthly_data, year):
-    monthly_data_copy = str_2_datetime(monthly_data)
+    monthly_data_copy = str_iso8601_2_datetime(monthly_data)
     return monthly_data_copy[monthly_data_copy.Fecha.dt.year <= year]
 
 
-def str_2_datetime(monthly_data):
+def str_iso8601_2_datetime(monthly_data):
     monthly_data_copy = monthly_data.copy()
-    monthly_data_copy["Fecha"] = pd.to_datetime(monthly_data_copy.Fecha, format="%Y-%m-%d")
+    monthly_data_copy["Fecha"] = pd.to_datetime(monthly_data_copy.Fecha)
     return monthly_data_copy
