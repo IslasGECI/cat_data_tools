@@ -14,6 +14,8 @@ def tests_get_status_change():
     obtained = get_status_change(daily_status_df)
     expected_status_changes = 22
     assert len(obtained) == expected_status_changes
+    expected_columns_len = 6
+    assert len(obtained.columns) == expected_columns_len
 
 
 def test_compute_trap_check_log():
@@ -37,6 +39,8 @@ def test_add_next_status_column():
     assert obtained.loc[0, "next_status"] == "A"
     mask = (obtained["Date"] == "2026-03-05") & (obtained["ID"] == "03-191")
     assert obtained[mask]["next_status"].values[0] == "X"
+    mask = (obtained["Date"] == "2026-03-04") & (obtained["ID"] == "03-174")
+    assert obtained[mask]["next_status"].values[0] == "RD"
 
 
 def test_subsitute_check_traps_status():
