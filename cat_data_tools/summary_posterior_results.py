@@ -58,12 +58,10 @@ def compute_population_size_time_series(posterior_samples, effort_captures_df):
     population_size = posterior_samples[population_size_columns].median(axis=0)
     population_size_percentile_5 = posterior_samples[population_size_columns].quantile(0.05)
     population_size_percentile_95 = posterior_samples[population_size_columns].quantile(0.95)
-    month_year_list = [
-        datetime.fromisoformat(date).strftime("%B %Y") for date in effort_captures_df.Fecha
-    ]
+    effort_captures_df["Fecha_datetime"] = effort_captures_df.Fecha.apply(datetime.fromisoformat)
+    month_year_list = [date.strftime("%B %Y") for date in effort_captures_df.Fecha_datetime]
     spanish_month_year_list = [
-        format_date(datetime.fromisoformat(date), "MMMM YYYY", locale="es")
-        for date in effort_captures_df.Fecha
+        format_date(date, "MMMM YYYY", locale="es") for date in effort_captures_df.Fecha_datetime
     ]
     birth_rate = compute_birth_rate(posterior_samples)
     births = population_size * birth_rate
