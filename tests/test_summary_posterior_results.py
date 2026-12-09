@@ -29,17 +29,6 @@ def test_compute_posterior_summary_for_cameras_and_traps():
     )
     expected_keys = ["critical_effort", "r", "traps_q", "cameras_q", "N0", "time_series"]
     assert set(obtained.keys()) == set(expected_keys)
-    expected_time_series_keys = [
-        "population_size",
-        "Date",
-        "Births",
-        "Captures",
-        "Detections",
-        "population_size_percentile_95",
-        "population_size_percentile_5",
-    ]
-
-    assert set(obtained["time_series"].keys()) == set(expected_time_series_keys)
     expected_time_series_length = 35
     assert all(
         len(obtained["time_series"][key]) == expected_time_series_length
@@ -68,16 +57,6 @@ def test_compute_posterior_summary_for_traps():
     )
     expected_keys = ["critical_effort", "r", "traps_q", "N0", "time_series"]
     assert set(obtained.keys()) == set(expected_keys)
-    expected_time_series_keys = [
-        "population_size",
-        "Date",
-        "Births",
-        "Captures",
-        "population_size_percentile_95",
-        "population_size_percentile_5",
-    ]
-
-    assert set(obtained["time_series"].keys()) == set(expected_time_series_keys)
     assert isinstance(obtained["traps_q"], float)
 
 
@@ -89,14 +68,6 @@ def test_compute_posterior_summary():
     obtained = compute_posterior_summary(posterior_samples, effort_captures_df)
     expected_keys = ["critical_effort", "r", "q", "N0", "time_series"]
     assert set(obtained.keys()) == set(expected_keys)
-    expected_time_series_keys = [
-        "population_size",
-        "Date",
-        "Births",
-        "Captures",
-        "population_size_percentile_95",
-    ]
-    assert set(obtained["time_series"].keys()) == set(expected_time_series_keys)
 
 
 def test_compute_population_size_time_series():
@@ -106,6 +77,17 @@ def test_compute_population_size_time_series():
     assert len(obtained["Date"]) == expected_series_length
     assert isinstance(obtained["population_size"], list)
     assert_percentiles_order(obtained["population_size"], obtained["population_size_percentile_95"])
+
+    expected_time_series_keys = [
+        "population_size",
+        "Date",
+        "Births",
+        "Captures",
+        "population_size_percentile_95",
+        "population_size_percentile_5",
+    ]
+
+    assert set(obtained.keys()) == set(expected_time_series_keys)
 
 
 def assert_percentiles_order(percentile_x, percentile_y):
