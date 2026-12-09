@@ -59,10 +59,8 @@ def compute_population_size_time_series(posterior_samples, effort_captures_df):
     population_size_percentile_5 = posterior_samples[population_size_columns].quantile(0.05)
     population_size_percentile_95 = posterior_samples[population_size_columns].quantile(0.95)
     effort_captures_df["Fecha_datetime"] = effort_captures_df.Fecha.apply(datetime.fromisoformat)
-    month_year_list = [date.strftime("%B %Y") for date in effort_captures_df.Fecha_datetime]
-    spanish_month_year_list = [
-        format_date(date, "MMMM YYYY", locale="es") for date in effort_captures_df.Fecha_datetime
-    ]
+    month_year_list = convert_date_to_month_year_format(effort_captures_df)
+    spanish_month_year_list = convert_date_to_spanish_month_year_format(effort_captures_df)
     birth_rate = compute_birth_rate(posterior_samples)
     births = population_size * birth_rate
     return {
@@ -75,6 +73,16 @@ def compute_population_size_time_series(posterior_samples, effort_captures_df):
         "Births": births.to_list(),
         "Captures": effort_captures_df.Capturas.to_list(),
     }
+
+
+def convert_date_to_spanish_month_year_format(effort_captures_df):
+    return [
+        format_date(date, "MMMM YYYY", locale="es") for date in effort_captures_df.Fecha_datetime
+    ]
+
+
+def convert_date_to_month_year_format(effort_captures_df):
+    return [date.strftime("%B %Y") for date in effort_captures_df.Fecha_datetime]
 
 
 def compute_critical_effort(posterior_samples):
