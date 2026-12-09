@@ -76,7 +76,8 @@ def test_compute_population_size_time_series():
     expected_time_series_keys = [
         "population_size",
         "Date",
-        "Births",
+        "MesAño",
+        "MonthYear" "Births",
         "Captures",
         "population_size_percentile_95",
         "population_size_percentile_5",
