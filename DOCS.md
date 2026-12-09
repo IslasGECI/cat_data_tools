@@ -45,9 +45,9 @@ Deprecated since 1.6.0: its functionality moves to the internals of the `eradica
 - `--effort-captures-path` — CSV with `Fecha` and `Capturas`.
 - `--output-path` — JSON to write.
 
-Returns: a JSON object with `critical_effort`, `N0`, `r`, `q` and `time_series`; `time_series` contains `population_size`, `population_size_percentile_95`, `Date`, `Births` and `Captures`.
+Returns: a JSON object with `critical_effort`, `N0`, `r`, `q` and `time_series`; `time_series` contains `population_size`, `population_size_percentile_5`, `population_size_percentile_95`, `Date`, `MesAño`, `MonthYear`, `Births` and `Captures`.
 
-Notes: `critical_effort` is an integer taken from the 90th percentile of `r/q`; `N0` is the median rounded to an integer; `r` and `q` are medians. Emits a deprecation warning on every run.
+Notes: `critical_effort` is an integer taken from the 90th percentile of `r/q`; `N0` is the median rounded to an integer; `r` and `q` are medians; `MesAño` is the Spanish month and year (`abril 2023`) and `MonthYear` the English one (`April 2023`). Emits a deprecation warning on every run.
 
 ### cli write-effort-captures-from-traps-and-cameras-to-json-stan --traps-effort-captures-path --cameras-effort-captures-path --output-path
 Write a single Stan-ready JSON combining trap and camera effort and captures.
@@ -126,7 +126,7 @@ Notes: emits a deprecation warning on every run.
 ### cli write-filtered-monthly-summary-between-years --monthly-data-path --output-path --initial-year --final-year
 Keep the rows of a monthly summary that fall inside a range of years.
 
-- `--monthly-data-path` — CSV with `Fecha` as `YYYY-MM-DD`.
+- `--monthly-data-path` — CSV with `Fecha` as a date (for example `YYYY-MM-DD`).
 - `--output-path` — CSV to write.
 - `--initial-year` — first year to keep, default `2014`.
 - `--final-year` — last year to keep, default `2019`.
@@ -196,7 +196,7 @@ Parameters:
 
 Returns: a dictionary with `critical_effort`, `N0`, `r`, `traps_q`, `cameras_q` and `time_series`.
 
-Notes: `critical_effort` is the 90th percentile of `r / traps_q` rounded to an integer; `N0` is the median rounded to an integer; `r`, `traps_q` and `cameras_q` are medians; `time_series` contains `population_size`, `population_size_percentile_95`, `Date`, `Births`, `Captures` and `Detections`. Rows are matched on `Fecha`, so `time_series` keeps only the dates present in both tables and every series has the same length.
+Notes: `critical_effort` is the 90th percentile of `r / traps_q` rounded to an integer; `N0` is the median rounded to an integer; `r`, `traps_q` and `cameras_q` are medians; `time_series` contains `population_size`, `population_size_percentile_5`, `population_size_percentile_95`, `Date`, `MesAño`, `MonthYear`, `Births`, `Captures` and `Detections`; `MesAño` is the Spanish month and year (`abril 2023`) and `MonthYear` the English one (`April 2023`). Rows are matched on `Fecha`, so `time_series` keeps only the dates present in both tables and every series has the same length.
 
 ### compute_posterior_summary_for_traps(posterior_samples, traps_effort_and_captures_df)
 Python API, imported from the package root (`from cat_data_tools import compute_posterior_summary_for_traps`): summarise the posterior samples of the traps-only model.
@@ -208,4 +208,4 @@ Parameters:
 
 Returns: a dictionary with `critical_effort`, `N0`, `r`, `traps_q` and `time_series`.
 
-Notes: `critical_effort` is the 90th percentile of `r / traps_q` rounded to an integer; `N0` is the median rounded to an integer; `r` and `traps_q` are medians; `time_series` contains `population_size`, `population_size_percentile_95`, `Date`, `Births` and `Captures`, without `Detections`.
+Notes: `critical_effort` is the 90th percentile of `r / traps_q` rounded to an integer; `N0` is the median rounded to an integer; `r` and `traps_q` are medians; `time_series` contains `population_size`, `population_size_percentile_5`, `population_size_percentile_95`, `Date`, `MesAño`, `MonthYear`, `Births` and `Captures`, without `Detections`; `MesAño` is the Spanish month and year (`abril 2023`) and `MonthYear` the English one (`April 2023`).

@@ -8,10 +8,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- `compute_posterior_summary_for_traps()` and `compute_posterior_summary_for_cameras_and_traps()` now include `population_size_percentile_5`, `MesAño` (Spanish month and year) and `MonthYear` (English month and year) in `time_series`.
+- `write-posterior-samples-summary` now includes `population_size_percentile_5`, `MesAño` and `MonthYear` in its `time_series` output.
 
 ### Fixed
 
 ### Changed
+- `write-filtered-monthly-summary-between-years` now accepts `Fecha` values in formats other than `YYYY-MM-DD`.
 
 ### Deprecated
 

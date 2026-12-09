@@ -6,7 +6,7 @@ The public interface is the `cat-data-tools` Typer CLI (`cat_data_tools.cli:app`
 
 ## Setup
 
-- `make install` performs an editable install with flit; `make setup` is `make clean` plus install. Python >= 3.9; runtime dependencies are only numpy, pandas and typer[all].
+- `make install` performs an editable install with flit; `make setup` is `make clean` plus install. Python >= 3.9; runtime dependencies are numpy, pandas, typer[all] and babel.
 - Docker is the CI path: `docker build --tag islasgeci/cat_data_tools:latest .`, then `docker compose run --rm islasgeci`. The service is named `islasgeci`, not `cat_data_tools`; `islasgeci_dev` builds `Dockerfile.dev` on top of the `latest` image and installs the OpenCode CLI.
 - Test tooling (black, flake8, mypy, mutmut, pylint, pytest) is installed by `Dockerfile`, not declared in `pyproject.toml`; the same is true of `geci_test_tools`, which `tests/test_cli.py` imports. `make check` needs those executables on PATH. `make check` does not run pylint; only `make linter` does.
 - CI (`.github/workflows/actions.yml`) runs only on pushes to `develop`, in two jobs that each build `islasgeci/cat_data_tools:latest`: one runs `make check` and `make coverage`, uploads `coverage.xml` to Codecov, force-pushes the `latest` tag, pushes the `latest` and 4-character SHA images to Docker Hub and publishes the sdist and wheel to PyPI (`skip-existing: true`); the other runs `make mutants`.
@@ -23,7 +23,7 @@ The public interface is the `cat-data-tools` Typer CLI (`cat_data_tools.cli:app`
 ## Conventions
 
 - Column names at the edges are Spanish (`Fecha`, `Esfuerzo`, `Capturas`, `Tramperos`), except `write-trap-check-log`, which writes English headers. Commands translate `Fecha`/`Date` (and, for monthly summaries, `Effort`/`Esfuerzo`, `Total_individuals`/`Capturas`) at entry and restore Spanish headers on output; keep that boundary instead of changing summary logic.
-- Trap status codes: `X` = capture, `A` = active, `R`/`RX` = checked; zone is the part of `ID` before the first `-`.
+- Trap status codes: `X` = capture, `A` = active, any status starting with `R` (`R`, `RX`, `RD`) = checked; zone is the part of `ID` before the first `-`.
 - `write-trap-daily-status` requires `--island Socorro|Guadalupe` (Guadalupe also deduplicates on `Trapper` because positions repeat) and a JSON config with `days_active`.
 - New commands go in `cli.py` as `@app.command()` and must be added to the explicit import list in `__init__.py`; there is no wildcard import.
 - Deprecating a command means both `@app.command(deprecated=True)` (help label) and a `warnings.warn(..., DeprecationWarning)` in the body (runtime notice), as in `write_posterior_samples_summary`.
@@ -34,3 +34,4 @@ The public interface is the `cat-data-tools` Typer CLI (`cat_data_tools.cli:app`
 - `tests/test_cli.py` drives commands with `typer.testing.CliRunner` and asserts output headers and row counts; scratch CSVs are written into `tests/` and usually removed by the same test.
 - `write-trap-daily-status` fixtures are `tests/data/check_traps_log.csv` (English headers) and a Spanish-dates copy created inside the test; `tests/data/trap_daily_status_config.json` sets `days_active` to 15.
 - A few test functions are named `tests_*`; pytest still collects them because the default `python_functions` pattern is `test*`.
+- Failing tests can be the intended state: the history alternates `🛑🧪 Fail tests` and `✅ Pass tests` commits, so check `git log -1` and the newest test before treating a failure as a regression.
