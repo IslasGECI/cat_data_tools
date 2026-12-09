@@ -93,6 +93,7 @@ def test_compute_posterior_summary():
         "Births",
         "Captures",
         "population_size_percentile_95",
+        "population_size_percentile_5",
     ]
     assert set(obtained["time_series"].keys()) == set(expected_time_series_keys)
 
