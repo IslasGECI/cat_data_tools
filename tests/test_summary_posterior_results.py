@@ -36,6 +36,7 @@ def test_compute_posterior_summary_for_cameras_and_traps():
         "Captures",
         "Detections",
         "population_size_percentile_95",
+        "population_size_percentile_5",
     ]
 
     assert set(obtained["time_series"].keys()) == set(expected_time_series_keys)
@@ -73,6 +74,7 @@ def test_compute_posterior_summary_for_traps():
         "Births",
         "Captures",
         "population_size_percentile_95",
+        "population_size_percentile_5",
     ]
 
     assert set(obtained["time_series"].keys()) == set(expected_time_series_keys)
@@ -93,7 +95,6 @@ def test_compute_posterior_summary():
         "Births",
         "Captures",
         "population_size_percentile_95",
-        "population_size_percentile_5",
     ]
     assert set(obtained["time_series"].keys()) == set(expected_time_series_keys)
 
