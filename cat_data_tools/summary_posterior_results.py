@@ -1,3 +1,4 @@
+from babel.dates import format_date
 from datetime import datetime
 
 from cat_data_tools.transform_effort_captures import inner_join_of_traps_and_cameras_dataframes
@@ -60,6 +61,10 @@ def compute_population_size_time_series(posterior_samples, effort_captures_df):
     month_year_list = [
         datetime.fromisoformat(date).strftime("%B %Y") for date in effort_captures_df.Fecha
     ]
+    spanish_month_year_list = [
+        format_date(datetime.fromisoformat(date), "MMMM YYYY", locale="es")
+        for date in effort_captures_df.Fecha
+    ]
     birth_rate = compute_birth_rate(posterior_samples)
     births = population_size * birth_rate
     return {
@@ -67,7 +72,7 @@ def compute_population_size_time_series(posterior_samples, effort_captures_df):
         "population_size": population_size.to_list(),
         "population_size_percentile_95": population_size_percentile_95.to_list(),
         "Date": effort_captures_df.Fecha.to_list(),
-        "MesAño": effort_captures_df.Fecha.to_list(),
+        "MesAño": spanish_month_year_list,
         "MonthYear": month_year_list,
         "Births": births.to_list(),
         "Captures": effort_captures_df.Capturas.to_list(),
