@@ -82,6 +82,7 @@ def test_compute_population_size_time_series():
         "Captures",
         "population_size_percentile_95",
         "population_size_percentile_5",
+        "relative_width",
     ]
 
     assert obtained["MonthYear"][0] == "April 2023"
