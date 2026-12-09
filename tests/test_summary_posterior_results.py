@@ -84,6 +84,7 @@ def test_compute_population_size_time_series():
         "population_size_percentile_5",
     ]
 
+    assert obtained["MonthYear"][0] == "April 2023"
     assert set(obtained.keys()) == set(expected_time_series_keys)
     assert len(obtained["population_size"]) == expected_series_length
     assert len(obtained["Date"]) == expected_series_length
