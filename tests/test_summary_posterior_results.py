@@ -73,11 +73,6 @@ def test_compute_posterior_summary():
 def test_compute_population_size_time_series():
     expected_series_length = 35
     obtained = compute_population_size_time_series(posterior_samples, effort_captures_df)
-    assert len(obtained["population_size"]) == expected_series_length
-    assert len(obtained["Date"]) == expected_series_length
-    assert isinstance(obtained["population_size"], list)
-    assert_percentiles_order(obtained["population_size"], obtained["population_size_percentile_95"])
-
     expected_time_series_keys = [
         "population_size",
         "Date",
@@ -88,6 +83,13 @@ def test_compute_population_size_time_series():
     ]
 
     assert set(obtained.keys()) == set(expected_time_series_keys)
+    assert len(obtained["population_size"]) == expected_series_length
+    assert len(obtained["Date"]) == expected_series_length
+    assert isinstance(obtained["population_size"], list)
+    assert_percentiles_order(obtained["population_size"], obtained["population_size_percentile_95"])
+    assert_percentiles_order(
+        obtained["population_size_percentile_5"], obtained["population_size_percentile_95"]
+    )
 
 
 def assert_percentiles_order(percentile_x, percentile_y):
