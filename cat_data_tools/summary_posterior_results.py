@@ -1,3 +1,5 @@
+from datetime import datetime
+
 from cat_data_tools.transform_effort_captures import inner_join_of_traps_and_cameras_dataframes
 
 
@@ -55,6 +57,9 @@ def compute_population_size_time_series(posterior_samples, effort_captures_df):
     population_size = posterior_samples[population_size_columns].median(axis=0)
     population_size_percentile_5 = posterior_samples[population_size_columns].quantile(0.05)
     population_size_percentile_95 = posterior_samples[population_size_columns].quantile(0.95)
+    month_year_list = [
+        datetime.fromisoformat(date).strftime("%B %Y") for date in effort_captures_df.Fecha
+    ]
     birth_rate = compute_birth_rate(posterior_samples)
     births = population_size * birth_rate
     return {
@@ -63,7 +68,7 @@ def compute_population_size_time_series(posterior_samples, effort_captures_df):
         "population_size_percentile_95": population_size_percentile_95.to_list(),
         "Date": effort_captures_df.Fecha.to_list(),
         "MesAño": effort_captures_df.Fecha.to_list(),
-        "MonthYear": effort_captures_df.Fecha.to_list(),
+        "MonthYear": month_year_list,
         "Births": births.to_list(),
         "Captures": effort_captures_df.Capturas.to_list(),
     }
