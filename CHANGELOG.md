@@ -8,17 +8,27 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
-- `compute_posterior_summary_for_traps()` and `compute_posterior_summary_for_cameras_and_traps()` now include `population_size_percentile_5`, `MesAño` (Spanish month and year) and `MonthYear` (English month and year) in `time_series`.
-- `write-posterior-samples-summary` now includes `population_size_percentile_5`, `MesAño` and `MonthYear` in its `time_series` output.
 
 ### Fixed
 
 ### Changed
-- `write-filtered-monthly-summary-between-years` now accepts `Fecha` values in formats other than `YYYY-MM-DD`.
 
 ### Deprecated
 
 ### Removed
+
+## [2.0.0] - 2026-12-10
+
+### Changed
+- `compute_posterior_summary_for_traps()` and `compute_posterior_summary_for_cameras_and_traps()` now return `relative_width`, the width of the last population-size estimate relative to its median.
+- `compute_posterior_summary_for_traps()` and `compute_posterior_summary_for_cameras_and_traps()` now report `population_size_percentile_0p25`, `population_size_percentile_50`, `population_size_percentile_75`, `population_size_percentile_90`, `population_size_percentile_95` and `population_size_percentile_97p5` in `time_series`, together with `MesAño` and `MonthYear`; `population_size` is no longer returned.
+- `write-filtered-monthly-summary-between-years` now accepts `Fecha` values in formats other than `YYYY-MM-DD`.
+
+### Removed
+- `write-posterior-samples-summary`, deprecated since 1.6.0; its functionality moves to the internals of the `eradication-stan` package.
+- `write-effort-captures-from-traps-and-cameras-to-json-stan`, deprecated since 1.6.0; its functionality moves to the internals of the `eradication-stan` package.
+- `write-effort-captures-as-json`, deprecated since 1.6.0; its functionality moves to the internals of the `eradication-stan` package.
+- `filter-monthly-summary`, deprecated since 1.3.0; use `write-filtered-monthly-summary-between-years` instead.
 
 ## [1.6.1] - 2026-12-02
 
@@ -129,7 +139,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `write-monthly-summary-without-trappers()` command
 
 
-[Unreleased]: https://github.com/IslasGECI/cat_data_tools/compare/v1.6.1...HEAD
+[Unreleased]: https://github.com/IslasGECI/cat_data_tools/compare/v2.0.0...HEAD
+[2.0.0]: https://github.com/IslasGECI/cat_data_tools/compare/v1.6.1...v2.0.0
 [1.6.1]: https://github.com/IslasGECI/cat_data_tools/compare/v1.6.0...v1.6.1
 [1.6.0]: https://github.com/IslasGECI/cat_data_tools/compare/v1.5.0...v1.6.0
 [1.5.0]: https://github.com/IslasGECI/cat_data_tools/compare/v1.4.0...v1.5.0
