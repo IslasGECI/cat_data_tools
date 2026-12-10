@@ -7,7 +7,7 @@ from cat_data_tools.summary_posterior_results import (
     compute_critical_effort,
     compute_last_N_relative_width,
     compute_n0,
-    xxcompute_population_size_time_series,
+    compute_population_size_time_series,
     compute_posterior_summary_for_cameras_and_traps,
     compute_posterior_summary_for_traps,
     compute_posterior_summary,
@@ -73,7 +73,7 @@ def test_compute_posterior_summary():
 
 def test_compute_population_size_time_series():
     expected_series_length = 35
-    obtained = xxcompute_population_size_time_series(posterior_samples, effort_captures_df)
+    obtained = compute_population_size_time_series(posterior_samples, effort_captures_df)
     expected_time_series_keys = [
         "population_size_percentile_0p25",
         "population_size_percentile_50",
