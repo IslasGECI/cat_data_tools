@@ -81,7 +81,7 @@ def compute_population_size_time_series(posterior_samples, effort_captures_df):
         "population_size_percentile_97p5": population_size_percentile_97p5,
         "Date": effort_captures_df_copy.Fecha.to_list(),
         "MesAño": convert_date_to_spanish_month_year_format(effort_captures_df_copy.Fecha),
-        "MonthYear": convert_date_to_month_year_format(effort_captures_df_copy),
+        "MonthYear": convert_date_to_month_year_format(effort_captures_df_copy.Fecha),
         "Births": births,
         "Captures": effort_captures_df_copy.Capturas.to_list(),
     }
@@ -105,8 +105,9 @@ def convert_date_to_spanish_month_year_format(isodates_string):
     return [format_date(date, "MMMM YYYY", locale="es") for date in dates]
 
 
-def convert_date_to_month_year_format(effort_captures_df):
-    return [date.strftime("%B %Y") for date in effort_captures_df.Fecha_datetime]
+def convert_date_to_month_year_format(isodates_string):
+    dates = isodates_string.apply(datetime.fromisoformat)
+    return [date.strftime("%B %Y") for date in dates]
 
 
 def compute_critical_effort(posterior_samples):
