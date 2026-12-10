@@ -28,7 +28,15 @@ def test_compute_posterior_summary_for_cameras_and_traps():
         traps_effort_and_captures_df,
         cameras_effort_and_captures_df,
     )
-    expected_keys = ["critical_effort", "r", "traps_q", "cameras_q", "N0", "time_series"]
+    expected_keys = [
+        "critical_effort",
+        "r",
+        "traps_q",
+        "cameras_q",
+        "N0",
+        "relative_width",
+        "time_series",
+    ]
     assert set(obtained.keys()) == set(expected_keys)
     expected_time_series_length = 35
     assert all(
@@ -38,6 +46,7 @@ def test_compute_posterior_summary_for_cameras_and_traps():
     assert isinstance(obtained["critical_effort"], int)
     assert isinstance(obtained["traps_q"], float)
     assert isinstance(obtained["cameras_q"], float)
+    assert isinstance(obtained["relative_width"], float)
 
     obtained = compute_posterior_summary_for_cameras_and_traps(
         posterior_samples_traps_and_cameras,
