@@ -68,9 +68,6 @@ def compute_population_size_time_series(posterior_samples, effort_captures_df):
     population_size_percentile_90 = compute_population_size_quantile(posterior_samples, 0.90)
     population_size_percentile_95 = compute_population_size_quantile(posterior_samples, 0.95)
     population_size_percentile_97p5 = compute_population_size_quantile(posterior_samples, 0.975)
-    effort_captures_df_copy["Fecha_datetime"] = effort_captures_df_copy.Fecha.apply(
-        datetime.fromisoformat
-    )
     births = compute_births(posterior_samples, population_size_percentile_50)
     return {
         "population_size_percentile_0p25": population_size_percentile_0p25,
