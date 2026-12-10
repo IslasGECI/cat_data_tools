@@ -66,6 +66,9 @@ def compute_population_size_time_series(posterior_samples, effort_captures_df):
     ]
     population_size_percentile_50 = posterior_samples[population_size_columns].median(axis=0)
     population_size_percentile_0p25 = posterior_samples[population_size_columns].quantile(0.025)
+    population_size_percentile_75 = posterior_samples[population_size_columns].quantile(0.75)
+    population_size_percentile_90 = posterior_samples[population_size_columns].quantile(0.90)
+    population_size_percentile_95 = posterior_samples[population_size_columns].quantile(0.95)
     population_size_percentile_97p5 = posterior_samples[population_size_columns].quantile(0.975)
     effort_captures_df["Fecha_datetime"] = effort_captures_df.Fecha.apply(datetime.fromisoformat)
     month_year_list = convert_date_to_month_year_format(effort_captures_df)
@@ -75,6 +78,9 @@ def compute_population_size_time_series(posterior_samples, effort_captures_df):
     return {
         "population_size_percentile_0p25": population_size_percentile_0p25.to_list(),
         "population_size_percentile_50": population_size_percentile_50.to_list(),
+        "population_size_percentile_75": population_size_percentile_75.to_list(),
+        "population_size_percentile_90": population_size_percentile_90.to_list(),
+        "population_size_percentile_95": population_size_percentile_95.to_list(),
         "population_size_percentile_97p5": population_size_percentile_97p5.to_list(),
         "Date": effort_captures_df.Fecha.to_list(),
         "MesAño": spanish_month_year_list,
