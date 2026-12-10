@@ -15,7 +15,7 @@ Turn the field records of cat-trapping and camera campaigns into tidy summaries 
 - Filters summaries by year or by a range of dates.
 - Keeps the trap master list (type and order) consistent over time.
 - Adds latitude and longitude to the traps checked each week, so captures can be mapped.
-- Prepares the numbers the population model needs as a JSON file, ready to run.
+- Summarises population-model results into population-size estimates.
 
 ## Usage
 
@@ -28,7 +28,7 @@ For example, to build a monthly summary that includes the number of trappers:
         --monthly-trappers-path trappers.csv \
         --output-path monthly.csv
 
-Every task reads one or more CSV files and writes a single output file. Dates go in a column called `Fecha`, and effort and captures are expected as `Esfuerzo` and `Capturas`. A few tasks also accept English headers (`Date`, `Effort`, `Total_individuals`), as their help explains.
+Each data-processing task reads one or more CSV files and writes a single output file. Dates go in a column called `Fecha`, and effort and captures are expected as `Esfuerzo` and `Capturas`. A few tasks also accept English headers (`Date`, `Effort`, `Total_individuals`), as their help explains.
 
 ## Before you start
 

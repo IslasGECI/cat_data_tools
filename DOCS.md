@@ -1,6 +1,6 @@
 # Public interface
 
-`cat-data-tools` is the command-line entry point. Run `cat-data-tools --help` to list the tasks or `cat-data-tools <task> --help` for its options. Every task reads one or more CSV files and writes one output file; a missing input path fails with a "file not found" error.
+`cat-data-tools` is the command-line entry point. Run `cat-data-tools --help` to list the tasks or `cat-data-tools <task> --help` for its options. Each data-processing task reads one or more CSV files and writes one output file; a missing input path fails with a "file not found" error.
 
 ### cli write-trap-check-log --trap-daily-status-path --output-path
 Rewrite a daily trap status table as the log of traps that were actually checked.
@@ -76,7 +76,7 @@ Returns: columns `Esfuerzo`, `Capturas`, `Fecha` and `Tramperos`, with empty val
 ### cli write-filtered-monthly-summary-between-years --monthly-data-path --output-path --initial-year --final-year
 Keep the rows of a monthly summary that fall inside a range of years.
 
-- `--monthly-data-path` — CSV with `Fecha` as a date (for example `YYYY-MM-DD`).
+- `--monthly-data-path` — CSV with `Fecha` as a date (for example `YYYY-MM-DD` or `YYYY/MM/DD`).
 - `--output-path` — CSV to write.
 - `--initial-year` — first year to keep, default `2014`.
 - `--final-year` — last year to keep, default `2019`.
@@ -106,10 +106,10 @@ Returns: the first appearance of each type, id and order combination plus every 
 ### cli version
 Print the installed version of the package.
 
-Returns: the version, for example `1.6.0`.
+Returns: the version, for example `2.0.0`.
 
 ### transform_effort_and_captures_from_cameras_and_traps_to_dict(df_traps, df_cameras)
-Python API, imported from the package root (`from cat_data_tools import transform_effort_and_captures_from_cameras_and_traps_to_dict`): build the same Stan-ready dictionary as `write-effort-captures-from-traps-and-cameras-to-json-stan`, without writing a file.
+Python API, imported from the package root (`from cat_data_tools import transform_effort_and_captures_from_cameras_and_traps_to_dict`): build the Stan-ready dictionary combining trap and camera effort and captures, without writing a file.
 
 Parameters:
 
@@ -123,7 +123,7 @@ Errors: `KeyError` when a required column is missing.
 Notes: rows are matched on `Fecha` and unmatched dates are dropped; zero effort is replaced with `1`; `T` is the number of matched dates.
 
 ### transform_effort_captures_to_dict(df, effort="esfuerzo", captures="capturas")
-Python API, imported from the package root (`from cat_data_tools import transform_effort_captures_to_dict`): build the same Stan-ready dictionary as `write-effort-captures-as-json`, without writing a file.
+Python API, imported from the package root (`from cat_data_tools import transform_effort_captures_to_dict`): build the Stan-ready dictionary from a single effort and captures table, without writing a file.
 
 Parameters:
 
@@ -141,12 +141,12 @@ Python API, imported from the package root (`from cat_data_tools import compute_
 Parameters:
 
 - `posterior_samples` — DataFrame with `N0`, `r`, `traps_q`, `cameras_q` and `N.*` columns.
-- `traps_effort_and_captures_df` — DataFrame with `Fecha` and `Capturas`.
-- `cameras_effort_and_captures_df` — DataFrame with `Capturas`.
+- `traps_effort_and_captures_df` — DataFrame with `Fecha`, `Esfuerzo` and `Capturas`.
+- `cameras_effort_and_captures_df` — DataFrame with `Fecha`, `Esfuerzo` and `Capturas`.
 
-Returns: a dictionary with `critical_effort`, `N0`, `r`, `traps_q`, `cameras_q` and `time_series`.
+Returns: a dictionary with `critical_effort`, `N0`, `r`, `traps_q`, `cameras_q`, `relative_width` and `time_series`.
 
-Notes: `critical_effort` is the 90th percentile of `r / traps_q` rounded to an integer; `N0` is the median rounded to an integer; `r`, `traps_q` and `cameras_q` are medians; `time_series` contains `population_size`, `population_size_percentile_5`, `population_size_percentile_95`, `Date`, `MesAño`, `MonthYear`, `Births`, `Captures` and `Detections`; `MesAño` is the Spanish month and year (`abril 2023`) and `MonthYear` the English one (`April 2023`). Rows are matched on `Fecha`, so `time_series` keeps only the dates present in both tables and every series has the same length.
+Notes: `critical_effort` is the 90th percentile of `r / traps_q` rounded to an integer; `N0` is the median rounded to an integer; `r`, `traps_q` and `cameras_q` are medians; `relative_width` is the last population-size interval divided by the last median, `(population_size_percentile_97p5 - population_size_percentile_0p25) / population_size_percentile_50`; `time_series` contains `population_size_percentile_0p25`, `population_size_percentile_50`, `population_size_percentile_75`, `population_size_percentile_90`, `population_size_percentile_95`, `population_size_percentile_97p5`, `Date`, `MesAño`, `MonthYear`, `Births`, `Captures` and `Detections`; `MesAño` is the Spanish month and year (`abril 2023`) and `MonthYear` the English one (`April 2023`). Rows are matched on `Fecha`, so `time_series` keeps only the dates present in both tables and every series has the same length.
 
 ### compute_posterior_summary_for_traps(posterior_samples, traps_effort_and_captures_df)
 Python API, imported from the package root (`from cat_data_tools import compute_posterior_summary_for_traps`): summarise the posterior samples of the traps-only model.
@@ -156,6 +156,6 @@ Parameters:
 - `posterior_samples` — DataFrame with `N0`, `r`, `traps_q` and `N.*` columns.
 - `traps_effort_and_captures_df` — DataFrame with `Fecha` and `Capturas`.
 
-Returns: a dictionary with `critical_effort`, `N0`, `r`, `traps_q` and `time_series`.
+Returns: a dictionary with `critical_effort`, `N0`, `r`, `traps_q`, `relative_width` and `time_series`.
 
-Notes: `critical_effort` is the 90th percentile of `r / traps_q` rounded to an integer; `N0` is the median rounded to an integer; `r` and `traps_q` are medians; `time_series` contains `population_size`, `population_size_percentile_5`, `population_size_percentile_95`, `Date`, `MesAño`, `MonthYear`, `Births` and `Captures`, without `Detections`; `MesAño` is the Spanish month and year (`abril 2023`) and `MonthYear` the English one (`April 2023`).
+Notes: `critical_effort` is the 90th percentile of `r / traps_q` rounded to an integer; `N0` is the median rounded to an integer; `r` and `traps_q` are medians; `relative_width` is the last population-size interval divided by the last median, `(population_size_percentile_97p5 - population_size_percentile_0p25) / population_size_percentile_50`; `time_series` contains `population_size_percentile_0p25`, `population_size_percentile_50`, `population_size_percentile_75`, `population_size_percentile_90`, `population_size_percentile_95`, `population_size_percentile_97p5`, `Date`, `MesAño`, `MonthYear`, `Births` and `Captures`, without `Detections`; `MesAño` is the Spanish month and year (`abril 2023`) and `MonthYear` the English one (`April 2023`).
