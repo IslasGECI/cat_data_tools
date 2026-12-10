@@ -89,71 +89,6 @@ def adapt_date_column_name(input_path):
     return input_df.rename(columns={"Fecha": "Date"})
 
 
-@app.command(deprecated=True)
-def write_posterior_samples_summary(
-    posterior_results_path: str = typer.Option(),
-    effort_captures_path: str = typer.Option(),
-    output_path: str = typer.Option(),
-):
-    warnings.warn(
-        "Deprecated. This will be removed in future versions of cat-data-tools package."
-        "This functionality is going to be move to internals on eradication-stan package."
-        "With this change improve operability of eradication-stan package and "
-        "avoid duplication of code between cat-data-tools and eradication-stan packages.",
-        DeprecationWarning,
-        stacklevel=2,
-    )
-    posterior_results_df = pd.read_csv(posterior_results_path)
-    effort_captures_df = pd.read_csv(effort_captures_path)
-    posterior_results_dict = compute_posterior_summary(posterior_results_df, effort_captures_df)
-    write_dict_as_json(posterior_results_dict, output_path)
-
-
-@app.command(deprecated=True)
-def write_effort_captures_from_traps_and_cameras_to_json_stan(
-    traps_effort_captures_path: str = typer.Option(),
-    cameras_effort_captures_path: str = typer.Option(),
-    output_path: str = typer.Option(),
-):
-    warnings.warn(
-        "Deprecated. This will be removed in future versions of cat-data-tools package."
-        "This functionality is going to be move to internals on eradication-stan package."
-        "With this change improve operability of eradication-stan package and "
-        "avoid duplication of code between cat-data-tools and eradication-stan packages.",
-        DeprecationWarning,
-        stacklevel=2,
-    )
-    traps_effort_captures_df = pd.read_csv(traps_effort_captures_path)
-    cameras_effort_captures_df = pd.read_csv(cameras_effort_captures_path)
-    combined_effort_captures_dict = transform_effort_and_captures_from_cameras_and_traps_to_dict(
-        traps_effort_captures_df, cameras_effort_captures_df
-    )
-    write_dict_as_json(combined_effort_captures_dict, output_path)
-
-
-@app.command(deprecated=True)
-def write_effort_captures_as_json(
-    effort_captures_path: str = typer.Option(), output_path: str = typer.Option()
-):
-    warnings.warn(
-        "Deprecated. This will be removed in future versions of cat-data-tools package."
-        "This functionality is going to be move to internals on eradication-stan package."
-        "With this change improve operability of eradication-stan package and "
-        "avoid duplication of code between cat-data-tools and eradication-stan packages.",
-        DeprecationWarning,
-        stacklevel=2,
-    )
-    effort_captures_df = pd.read_csv(effort_captures_path)
-    effort_captures_dict = transform_effort_captures_to_dict(effort_captures_df)
-    write_dict_as_json(effort_captures_dict, output_path)
-
-
-def write_dict_as_json(data_dict, output_path):
-    json_string = json.dumps(data_dict, indent=2)
-    with open(output_path, "w") as json_file:
-        json_file.write(json_string)
-
-
 @app.command()
 def join_traps_positions_and_active_traps_by_id_and_line(
     active_traps_path: str = "", traps_positions_path: str = "", output_path: str = ""
@@ -192,20 +127,6 @@ def write_monthly_summary(
     monthly_trappers = pd.read_csv(monthly_trappers_path)
     monthly_data = summarize_effort_captures_and_add_trappers(monthly_trappers, effort_data)
     monthly_data.to_csv(output_path, index=False, na_rep="NA")
-
-
-@app.command(help="Filter monthly summary between years", deprecated=True)
-def filter_monthly_summary(
-    monthly_data_path: str = "",
-    output_path: str = "",
-    initial_year: int = 2014,
-    final_year: int = 2019,
-):
-    warnings.warn("Use write-filtered-monthly-summary-between-years instead", DeprecationWarning)
-
-    dataframe = pd.read_csv(monthly_data_path)
-    filtered_dataframe = filter_data_between_years(dataframe, initial_year, final_year)
-    filtered_dataframe.to_csv(output_path, index=False, na_rep="NA")
 
 
 @app.command(help="Filter monthly summary between years")
