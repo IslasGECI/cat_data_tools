@@ -11,6 +11,7 @@ classifiers = [
     "License :: OSI Approved :: GNU Affero General Public License v3 or later (AGPLv3+)",
 ]
 dependencies = [
+    "babel",
     "numpy",
     "pandas",
     "typer[all]",
