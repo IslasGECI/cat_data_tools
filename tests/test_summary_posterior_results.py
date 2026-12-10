@@ -59,6 +59,7 @@ def test_compute_posterior_summary_for_traps():
     expected_keys = ["critical_effort", "r", "traps_q", "N0", "time_series", "relative_width"]
     assert set(obtained.keys()) == set(expected_keys)
     assert isinstance(obtained["traps_q"], float)
+    assert isinstance(obtained["relative_width"], float)
 
 
 posterior_samples = pd.read_csv("tests/data/posterior_results.csv")
