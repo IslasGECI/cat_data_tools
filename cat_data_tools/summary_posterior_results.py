@@ -61,15 +61,18 @@ def compute_last_N_relative_width(time_series_dict):
 
 
 def compute_population_size_time_series(posterior_samples, effort_captures_df):
+    effort_captures_df_copy = effort_captures_df.copy()
     population_size_percentile_0p25 = compute_population_size_quantile(posterior_samples, 0.025)
     population_size_percentile_50 = compute_population_size_quantile(posterior_samples, 0.50)
     population_size_percentile_75 = compute_population_size_quantile(posterior_samples, 0.75)
     population_size_percentile_90 = compute_population_size_quantile(posterior_samples, 0.90)
     population_size_percentile_95 = compute_population_size_quantile(posterior_samples, 0.95)
     population_size_percentile_97p5 = compute_population_size_quantile(posterior_samples, 0.975)
-    effort_captures_df["Fecha_datetime"] = effort_captures_df.Fecha.apply(datetime.fromisoformat)
-    month_year_list = convert_date_to_month_year_format(effort_captures_df)
-    spanish_month_year_list = convert_date_to_spanish_month_year_format(effort_captures_df)
+    effort_captures_df_copy["Fecha_datetime"] = effort_captures_df_copy.Fecha.apply(
+        datetime.fromisoformat
+    )
+    month_year_list = convert_date_to_month_year_format(effort_captures_df_copy)
+    spanish_month_year_list = convert_date_to_spanish_month_year_format(effort_captures_df_copy)
     births = compute_births(posterior_samples, population_size_percentile_50)
     return {
         "population_size_percentile_0p25": population_size_percentile_0p25,
@@ -78,11 +81,11 @@ def compute_population_size_time_series(posterior_samples, effort_captures_df):
         "population_size_percentile_90": population_size_percentile_90,
         "population_size_percentile_95": population_size_percentile_95,
         "population_size_percentile_97p5": population_size_percentile_97p5,
-        "Date": effort_captures_df.Fecha.to_list(),
+        "Date": effort_captures_df_copy.Fecha.to_list(),
         "MesAño": spanish_month_year_list,
         "MonthYear": month_year_list,
         "Births": births,
-        "Captures": effort_captures_df.Capturas.to_list(),
+        "Captures": effort_captures_df_copy.Capturas.to_list(),
     }
 
 
