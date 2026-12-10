@@ -36,44 +36,6 @@ Errors: an island other than `Socorro` or `Guadalupe` raises `KeyError`.
 
 Notes: each record is carried forward for `days_active` days. Guadalupe keeps records separate per `Trapper` because several traps share a position.
 
-### cli write-posterior-samples-summary --posterior-results-path --effort-captures-path --output-path
-Summarise the posterior samples of the population model into one JSON file.
-
-Deprecated since 1.6.0: its functionality moves to the internals of the `eradication-stan` package.
-
-- `--posterior-results-path` — CSV of posterior samples with `N0`, `r`, `q` and `N.*` columns.
-- `--effort-captures-path` — CSV with `Fecha` and `Capturas`.
-- `--output-path` — JSON to write.
-
-Returns: a JSON object with `critical_effort`, `N0`, `r`, `q` and `time_series`; `time_series` contains `population_size`, `population_size_percentile_5`, `population_size_percentile_95`, `Date`, `MesAño`, `MonthYear`, `Births` and `Captures`.
-
-Notes: `critical_effort` is an integer taken from the 90th percentile of `r/q`; `N0` is the median rounded to an integer; `r` and `q` are medians; `MesAño` is the Spanish month and year (`abril 2023`) and `MonthYear` the English one (`April 2023`). Emits a deprecation warning on every run.
-
-### cli write-effort-captures-from-traps-and-cameras-to-json-stan --traps-effort-captures-path --cameras-effort-captures-path --output-path
-Write a single Stan-ready JSON combining trap and camera effort and captures.
-
-Deprecated since 1.6.0: its functionality moves to the internals of the `eradication-stan` package.
-
-- `--traps-effort-captures-path` — CSV with `Fecha`, `Esfuerzo` and `Capturas`.
-- `--cameras-effort-captures-path` — CSV with `Fecha`, `Esfuerzo` and `Capturas`.
-- `--output-path` — JSON to write.
-
-Returns: a JSON object with `T`, `traps_effort`, `captures`, `cameras_effort` and `detections`.
-
-Notes: rows are matched on `Fecha` and unmatched dates are dropped; zero effort is replaced with `1`; `T` is the number of matched dates. Emits a deprecation warning on every run.
-
-### cli write-effort-captures-as-json --effort-captures-path --output-path
-Write a Stan-ready JSON from a single effort and captures table.
-
-Deprecated since 1.6.0: its functionality moves to the internals of the `eradication-stan` package.
-
-- `--effort-captures-path` — CSV with `Fecha`, `Esfuerzo` and `Capturas`.
-- `--output-path` — JSON to write.
-
-Returns: a JSON object with `T`, `esfuerzo` and `capturas`.
-
-Notes: zero effort is replaced with `1`; `T` is the number of rows. Emits a deprecation warning on every run.
-
 ### cli join-traps-positions-and-active-traps-by-id-and-line --active-traps-path --traps-positions-path --output-path
 Add coordinates to the traps checked during the week.
 
@@ -110,18 +72,6 @@ Turn weekly effort and captures into monthly totals and add the number of trappe
 - `--output-path` — CSV to write.
 
 Returns: columns `Esfuerzo`, `Capturas`, `Fecha` and `Tramperos`, with empty values written as `NA`.
-
-### cli filter-monthly-summary --monthly-data-path --output-path --initial-year --final-year
-Deprecated since 1.3.0: use `write-filtered-monthly-summary-between-years` instead.
-
-- `--monthly-data-path` — CSV with `Fecha` as a date.
-- `--output-path` — CSV to write.
-- `--initial-year` — first year to keep, default `2014`.
-- `--final-year` — last year to keep, default `2019`.
-
-Returns: the rows whose `Fecha` year is within the range, inclusive.
-
-Notes: emits a deprecation warning on every run.
 
 ### cli write-filtered-monthly-summary-between-years --monthly-data-path --output-path --initial-year --final-year
 Keep the rows of a monthly summary that fall inside a range of years.
