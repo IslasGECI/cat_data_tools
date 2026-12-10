@@ -1,6 +1,5 @@
 from importlib.metadata import version as metadata_version
 import json
-import warnings
 import pandas as pd
 import typer
 
@@ -17,12 +16,7 @@ from cat_data_tools.detect_status_change import (
     compute_trap_check_log,
 )
 from cat_data_tools.filter_data_between_years import filter_data_between_years, filter_between_dates
-from cat_data_tools.summary_posterior_results import compute_posterior_summary
 from cat_data_tools.update_status_traps import _update_status_traps
-from cat_data_tools.transform_effort_captures import (
-    transform_effort_captures_to_dict,
-    transform_effort_and_captures_from_cameras_and_traps_to_dict,
-)
 from cat_data_tools.trap_status_list import (
     add_lat_lon_to_active_traps_of_the_week,
     join_trap_ids_and_daily_status,
