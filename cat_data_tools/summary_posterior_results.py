@@ -22,6 +22,7 @@ def compute_posterior_summary_for_cameras_and_traps(
         "r": compute_birth_rate(posterior_samples),
         "traps_q": compute_traps_catchability(posterior_samples),
         "cameras_q": compute_cameras_detectability(posterior_samples),
+        "relative_width": compute_last_N_relative_width(time_series_dictionary),
         "time_series": time_series_dictionary,
     }
     return summary
