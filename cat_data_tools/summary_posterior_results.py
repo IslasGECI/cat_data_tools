@@ -34,7 +34,7 @@ def compute_posterior_summary_for_traps(posterior_samples, traps_effort_and_capt
         "r": compute_birth_rate(posterior_samples),
         "traps_q": compute_traps_catchability(posterior_samples),
         "relative_width": 1,
-        "time_series": compute_population_size_time_series(
+        "time_series": xxcompute_population_size_time_series(
             posterior_samples, traps_effort_and_captures_df
         ),
     }
