@@ -60,6 +60,30 @@ def compute_last_N_relative_width(time_series_dict):
     return relative_with
 
 
+def xxcompute_population_size_time_series(posterior_samples, effort_captures_df):
+    population_size_columns = [
+        column for column in posterior_samples.columns if column.startswith("N.")
+    ]
+    population_size_percentile_50 = posterior_samples[population_size_columns].median(axis=0)
+    population_size_percentile_0p25 = posterior_samples[population_size_columns].quantile(0.025)
+    population_size_percentile_97p5 = posterior_samples[population_size_columns].quantile(0.975)
+    effort_captures_df["Fecha_datetime"] = effort_captures_df.Fecha.apply(datetime.fromisoformat)
+    month_year_list = convert_date_to_month_year_format(effort_captures_df)
+    spanish_month_year_list = convert_date_to_spanish_month_year_format(effort_captures_df)
+    birth_rate = compute_birth_rate(posterior_samples)
+    births = population_size_percentile_50 * birth_rate
+    return {
+        "population_size_percentile_0p25": population_size_percentile_0p25.to_list(),
+        "population_size_percentile_50": population_size_percentile_50.to_list(),
+        "population_size_percentile_97p5": population_size_percentile_97p5.to_list(),
+        "Date": effort_captures_df.Fecha.to_list(),
+        "MesAño": spanish_month_year_list,
+        "MonthYear": month_year_list,
+        "Births": births.to_list(),
+        "Captures": effort_captures_df.Capturas.to_list(),
+    }
+
+
 def compute_population_size_time_series(posterior_samples, effort_captures_df):
     population_size_columns = [
         column for column in posterior_samples.columns if column.startswith("N.")

@@ -7,7 +7,7 @@ from cat_data_tools.summary_posterior_results import (
     compute_critical_effort,
     compute_last_N_relative_width,
     compute_n0,
-    compute_population_size_time_series,
+    xxcompute_population_size_time_series,
     compute_posterior_summary_for_cameras_and_traps,
     compute_posterior_summary_for_traps,
     compute_posterior_summary,
@@ -73,27 +73,29 @@ def test_compute_posterior_summary():
 
 def test_compute_population_size_time_series():
     expected_series_length = 35
-    obtained = compute_population_size_time_series(posterior_samples, effort_captures_df)
+    obtained = xxcompute_population_size_time_series(posterior_samples, effort_captures_df)
     expected_time_series_keys = [
-        "population_size",
+        "population_size_percentile_0p25",
+        "population_size_percentile_50",
+        "population_size_percentile_97p5",
         "Date",
         "MesAño",
         "MonthYear",
         "Births",
         "Captures",
-        "population_size_percentile_95",
-        "population_size_percentile_5",
     ]
 
     assert obtained["MonthYear"][0] == "April 2023"
     assert obtained["MesAño"][0] == "abril 2023"
     assert set(obtained.keys()) == set(expected_time_series_keys)
-    assert len(obtained["population_size"]) == expected_series_length
+    assert len(obtained["population_size_percentile_50"]) == expected_series_length
     assert len(obtained["Date"]) == expected_series_length
-    assert isinstance(obtained["population_size"], list)
-    assert_percentiles_order(obtained["population_size"], obtained["population_size_percentile_95"])
+    assert isinstance(obtained["population_size_percentile_50"], list)
     assert_percentiles_order(
-        obtained["population_size_percentile_5"], obtained["population_size_percentile_95"]
+        obtained["population_size_percentile_50"], obtained["population_size_percentile_97p5"]
+    )
+    assert_percentiles_order(
+        obtained["population_size_percentile_0p25"], obtained["population_size_percentile_97p5"]
     )
 
 
