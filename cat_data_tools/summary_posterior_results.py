@@ -71,18 +71,18 @@ def compute_population_size_time_series(posterior_samples, effort_captures_df):
     month_year_list = convert_date_to_month_year_format(effort_captures_df)
     spanish_month_year_list = convert_date_to_spanish_month_year_format(effort_captures_df)
     birth_rate = compute_birth_rate(posterior_samples)
-    births = population_size_percentile_50 * birth_rate
+    births = [n_t_50 * birth_rate for n_t_50 in population_size_percentile_50]
     return {
-        "population_size_percentile_0p25": population_size_percentile_0p25.to_list(),
-        "population_size_percentile_50": population_size_percentile_50.to_list(),
-        "population_size_percentile_75": population_size_percentile_75.to_list(),
-        "population_size_percentile_90": population_size_percentile_90.to_list(),
-        "population_size_percentile_95": population_size_percentile_95.to_list(),
-        "population_size_percentile_97p5": population_size_percentile_97p5.to_list(),
+        "population_size_percentile_0p25": population_size_percentile_0p25,
+        "population_size_percentile_50": population_size_percentile_50,
+        "population_size_percentile_75": population_size_percentile_75,
+        "population_size_percentile_90": population_size_percentile_90,
+        "population_size_percentile_95": population_size_percentile_95,
+        "population_size_percentile_97p5": population_size_percentile_97p5,
         "Date": effort_captures_df.Fecha.to_list(),
         "MesAño": spanish_month_year_list,
         "MonthYear": month_year_list,
-        "Births": births.to_list(),
+        "Births": births,
         "Captures": effort_captures_df.Capturas.to_list(),
     }
 
@@ -91,7 +91,7 @@ def compute_population_size_percentile(posterior_samples, percentile):
     population_size_columns = [
         column for column in posterior_samples.columns if column.startswith("N.")
     ]
-    return posterior_samples[population_size_columns].quantile(percentile)
+    return posterior_samples[population_size_columns].quantile(percentile).to_list()
 
 
 def convert_date_to_spanish_month_year_format(effort_captures_df):
