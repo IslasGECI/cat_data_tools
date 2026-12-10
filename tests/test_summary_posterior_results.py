@@ -5,12 +5,13 @@ from cat_data_tools.summary_posterior_results import (
     compute_birth_rate,
     compute_catchability,
     compute_critical_effort,
-    compute_traps_critical_effort,
+    compute_last_N_relative_width,
     compute_n0,
     compute_population_size_time_series,
-    compute_posterior_summary,
-    compute_posterior_summary_for_traps,
     compute_posterior_summary_for_cameras_and_traps,
+    compute_posterior_summary_for_traps,
+    compute_posterior_summary,
+    compute_traps_critical_effort,
 )
 
 posterior_samples_traps_and_cameras = pd.read_csv(
@@ -133,3 +134,15 @@ def test_compute_catchability():
     assert isinstance(obtained, float)
     expected_q = 2.8105986e-05
     assert pytest.approx(obtained, rel=0.05) == expected_q
+
+
+def test_compute_last_N_relative_width():
+    time_series_dict = {
+        "population_size_percentile_0p25": [10, 20, 30],
+        "population_size_percentile_50": [11, 22, 33],
+        "population_size_percentile_97p5": [15, 25, 35],
+    }
+    obtained = compute_last_N_relative_width(time_series_dict)
+    assert isinstance(obtained, float)
+    expected_last_relative_width = 0.151515
+    assert pytest.approx(obtained, rel=0.05) == expected_last_relative_width
