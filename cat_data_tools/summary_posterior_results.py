@@ -52,6 +52,14 @@ def compute_posterior_summary(posterior_samples, effort_captures_df):
     return summary
 
 
+def compute_last_N_relative_width(time_series_dict):
+    relative_with = (
+        time_series_dict["population_size_percentile_97p5"][-1]
+        - time_series_dict["population_size_percentile_0p25"][-1]
+    ) / time_series_dict["population_size_percentile_50"][-1]
+    return relative_with
+
+
 def compute_population_size_time_series(posterior_samples, effort_captures_df):
     population_size_columns = [
         column for column in posterior_samples.columns if column.startswith("N.")
