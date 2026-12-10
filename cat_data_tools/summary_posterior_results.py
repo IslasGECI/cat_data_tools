@@ -64,8 +64,8 @@ def compute_population_size_time_series(posterior_samples, effort_captures_df):
     population_size_columns = [
         column for column in posterior_samples.columns if column.startswith("N.")
     ]
+    population_size_percentile_0p25 = compute_population_size_percentile(posterior_samples, 0.025)
     population_size_percentile_50 = posterior_samples[population_size_columns].median(axis=0)
-    population_size_percentile_0p25 = posterior_samples[population_size_columns].quantile(0.025)
     population_size_percentile_75 = posterior_samples[population_size_columns].quantile(0.75)
     population_size_percentile_90 = posterior_samples[population_size_columns].quantile(0.90)
     population_size_percentile_95 = posterior_samples[population_size_columns].quantile(0.95)
@@ -88,6 +88,13 @@ def compute_population_size_time_series(posterior_samples, effort_captures_df):
         "Births": births.to_list(),
         "Captures": effort_captures_df.Capturas.to_list(),
     }
+
+
+def compute_population_size_percentile(posterior_samples, percentile):
+    population_size_columns = [
+        column for column in posterior_samples.columns if column.startswith("N.")
+    ]
+    return posterior_samples[population_size_columns].quantile(percentile)
 
 
 def convert_date_to_spanish_month_year_format(effort_captures_df):
