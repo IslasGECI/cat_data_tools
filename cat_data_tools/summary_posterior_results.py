@@ -14,7 +14,7 @@ def compute_posterior_summary_for_cameras_and_traps(
         .reset_index("Fecha")
         .rename(columns={"captures": "Capturas"})
     )
-    time_series_dictionary = compute_population_size_time_series(posterior_samples, combined)
+    time_series_dictionary = xxcompute_population_size_time_series(posterior_samples, combined)
     time_series_dictionary["Detections"] = combined.detections.to_list()
     summary = {
         "critical_effort": compute_traps_critical_effort(posterior_samples),
