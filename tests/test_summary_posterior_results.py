@@ -55,7 +55,7 @@ def test_compute_posterior_summary_for_traps():
         posterior_samples_traps_and_cameras,
         traps_effort_and_captures_df,
     )
-    expected_keys = ["critical_effort", "r", "traps_q", "N0", "time_series"]
+    expected_keys = ["critical_effort", "r", "traps_q", "N0", "time_series", "relative_width"]
     assert set(obtained.keys()) == set(expected_keys)
     assert isinstance(obtained["traps_q"], float)
 
@@ -82,7 +82,6 @@ def test_compute_population_size_time_series():
         "Captures",
         "population_size_percentile_95",
         "population_size_percentile_5",
-        "relative_width",
     ]
 
     assert obtained["MonthYear"][0] == "April 2023"
