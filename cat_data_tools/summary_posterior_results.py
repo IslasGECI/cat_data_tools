@@ -47,7 +47,7 @@ def compute_posterior_summary(posterior_samples, effort_captures_df):
         "N0": compute_n0(posterior_samples),
         "r": compute_birth_rate(posterior_samples),
         "q": compute_catchability(posterior_samples),
-        "time_series": compute_population_size_time_series(posterior_samples, effort_captures_df),
+        "time_series": xxcompute_population_size_time_series(posterior_samples, effort_captures_df),
     }
     return summary
 
