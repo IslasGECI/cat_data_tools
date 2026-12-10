@@ -28,15 +28,16 @@ def compute_posterior_summary_for_cameras_and_traps(
 
 
 def compute_posterior_summary_for_traps(posterior_samples, traps_effort_and_captures_df):
+    time_series_dict = compute_population_size_time_series(
+        posterior_samples, traps_effort_and_captures_df
+    )
     summary = {
         "critical_effort": compute_traps_critical_effort(posterior_samples),
         "N0": compute_n0(posterior_samples),
         "r": compute_birth_rate(posterior_samples),
         "traps_q": compute_traps_catchability(posterior_samples),
-        "relative_width": 1,
-        "time_series": compute_population_size_time_series(
-            posterior_samples, traps_effort_and_captures_df
-        ),
+        "relative_width": compute_last_N_relative_width(time_series_dict),
+        "time_series": time_series_dict,
     }
     return summary
 
