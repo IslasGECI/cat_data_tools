@@ -65,7 +65,7 @@ def compute_population_size_time_series(posterior_samples, effort_captures_df):
         column for column in posterior_samples.columns if column.startswith("N.")
     ]
     population_size_percentile_0p25 = compute_population_size_percentile(posterior_samples, 0.025)
-    population_size_percentile_50 = posterior_samples[population_size_columns].median(axis=0)
+    population_size_percentile_50 = compute_population_size_percentile(posterior_samples, 0.50)
     population_size_percentile_75 = posterior_samples[population_size_columns].quantile(0.75)
     population_size_percentile_90 = posterior_samples[population_size_columns].quantile(0.90)
     population_size_percentile_95 = posterior_samples[population_size_columns].quantile(0.95)
